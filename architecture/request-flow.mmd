@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant Gateway as Inference Gateway
+    participant Classifier as Error Classifier
+    participant Chain as Failover Chain Manager
+    participant Context as Execution Context Manager
+    participant SecondaryModel as Secondary Model Tier (Claude 3.5)
+
+    Gateway->>Classifier: Primary Model Failed (HTTP 429 / Timeout)
+    Classifier->>Chain: Trigger Failover Cascade (Primary: gpt-4o)
+    Chain->>Context: Preserve Prompt Tokens & Session History
+    Context-->>Chain: State Preserved
+    Chain->>SecondaryModel: Dispatch Prompt to Secondary Model Tier
+    SecondaryModel-->>Gateway: Return Successful Failover Response

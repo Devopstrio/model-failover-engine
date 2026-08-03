@@ -1,0 +1,5 @@
+graph TD
+    InboundPrompt["Inference Gateway / Agent Prompt"] --> FailoverChain["Failover Chain Manager"]
+    FailoverChain --> ErrorClassifier["Inference Error Classifier"]
+    FailoverChain --> ContextManager["Execution Context Preservation & Redis State"]
+    ErrorClassifier --> ModelCascade["Multi-Tier Model Cascade: Primary -> Secondary -> Fallback"]
