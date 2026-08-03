@@ -1,0 +1,4 @@
+# Codeowners for model-failover-engine
+*         @Devopstrio/model-reliability-team
+/src/     @Devopstrio/python-architects
+/terraform/ @Devopstrio/platform-team
