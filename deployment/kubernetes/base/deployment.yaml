@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-failover-engine
+  namespace: model-failover-engine
+  labels:
+    app: model-failover-engine
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: model-failover-engine
+  template:
+    metadata:
+      labels:
+        app: model-failover-engine
+    spec:
+      containers:
+        - name: model-failover-engine
+          image: devopstrio/model-failover-engine:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: model-failover-config
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "2048Mi"

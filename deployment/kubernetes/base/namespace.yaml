@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: model-failover-engine
+  labels:
+    name: model-failover-engine
+    app.kubernetes.io/managed-by: devopstrio
