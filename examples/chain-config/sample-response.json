@@ -1,0 +1,10 @@
+{
+  "gpt-4o": [
+    "claude-3-5-sonnet",
+    "llama-3-70b"
+  ],
+  "claude-3-5-sonnet": [
+    "gpt-4o-mini",
+    "amazon-titan-text"
+  ]
+}

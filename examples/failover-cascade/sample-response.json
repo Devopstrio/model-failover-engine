@@ -1,0 +1,8 @@
+{
+  "failover_id": "flv-1700000000",
+  "primary_model": "gpt-4o",
+  "resolved_model": "claude-3-5-sonnet",
+  "cascade_depth": 1,
+  "triggered_reason": "Primary model rate limit / 429 encountered",
+  "status": "SUCCESS"
+}
